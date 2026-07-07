@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Учет расходов</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Ежедневные расходы</p>
+          <h1>Учет расходов</h1>
+        </div>
+        <p class="today" id="todayLabel"></p>
+      </header>
+
+      <section class="entry-panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Добавить расход</h2>
+        <form id="expenseForm" novalidate>
+          <div class="field">
+            <label for="date">Дата</label>
+            <input id="date" name="date" type="date">
+          </div>
+
+          <div class="field">
+            <label for="category">Категория</label>
+            <select id="category" name="category" required>
+              <option value="">Выберите категорию</option>
+              <option value="shopping">Покупки</option>
+              <option value="food">Продукты</option>
+              <option value="transport">Транспорт</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="amount">Сумма</label>
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+
+          <div class="field field-wide">
+            <label for="comment">Комментарий</label>
+            <input id="comment" name="comment" type="text" maxlength="80" placeholder="Необязательно">
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit">Добавить</button>
+        </form>
+      </section>
+
+      <section class="summary-grid" aria-label="Итоги">
+        <article class="summary-card">
+          <span>Покупки</span>
+          <strong id="shoppingTotal">0.00</strong>
+        </article>
+        <article class="summary-card">
+          <span>Продукты</span>
+          <strong id="foodTotal">0.00</strong>
+        </article>
+        <article class="summary-card">
+          <span>Транспорт</span>
+          <strong id="transportTotal">0.00</strong>
+        </article>
+        <article class="summary-card summary-card-total">
+          <span>Общий итог</span>
+          <strong id="grandTotal">0.00</strong>
+        </article>
+      </section>
+
+      <section class="table-section" aria-labelledby="tableTitle">
+        <div class="section-heading">
+          <h2 id="tableTitle">Расходы</h2>
+          <span id="countLabel">0 записей</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Категория</th>
+                <th>Сумма</th>
+                <th>Комментарий</th>
+                <th><span class="sr-only">Удалить</span></th>
+              </tr>
+            </thead>
+            <tbody id="expenseRows"></tbody>
+          </table>
+          <p class="empty-state" id="emptyState">Пока нет расходов.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
